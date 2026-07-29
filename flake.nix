@@ -26,6 +26,8 @@
 
     # rlc is a leet code practice tool
     rlc.url = "github:WilsonLessley14/Rust-Leet-Code";
+
+    personal-kanban.url = "github:WilsonLessley14/personal-kanban";
   };
 
   # Import all .nix files from current directory except flake.nix recursively
