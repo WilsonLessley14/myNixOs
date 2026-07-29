@@ -13,6 +13,7 @@
         self.nixosModules.rlc
         self.nixosModules.personal-kanban
         self.nixosModules.obs
+        self.nixosModules.documents
         inputs.nvf.nixosModules.default # import module that provides nvf options
       ];
 
