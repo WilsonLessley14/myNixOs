@@ -7,12 +7,6 @@
       inputs.nvf.darwinModules.default # import module that provides nvf options
     ];
 
-    agentHarness = {
-      modelPath = "/Users/wlessley/Library/Application Support/llama-cpp/model.gguf";
-      modelUrl = "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/resolve/main/Qwen3.6-27B-Q8_0.gguf";
-      contextSplit.enable = true;
-    };
-
     # Necessary for using flakes on this system.
     nix.settings.experimental-features = "nix-command flakes";
 

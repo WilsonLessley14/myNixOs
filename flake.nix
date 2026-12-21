@@ -19,6 +19,12 @@
     # pi-orchestrator-setup
     pi-orchestrator.url = "git+ssh://git@github.com/WilsonLessley14/pi-orchestrator.git";
 
+    # llamactl manages local models, llama-server flags and the server.
+    # After changes: push there, then `nix flake update llamactl` here.
+    llamactl.url = "github:WilsonLessley14/llamactl";
+    llamactl.inputs.nixpkgs.follows = "nixpkgs";
+    llamactl.inputs.flake-parts.follows = "flake-parts";
+
     nvf.url = "github:notashelf/nvf";
 
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";

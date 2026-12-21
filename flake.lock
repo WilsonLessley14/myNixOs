@@ -135,6 +135,29 @@
         "type": "github"
       }
     },
+    "llamactl": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797873594,
+        "narHash": "sha256-sm4kGnEeG1xdqiAPyg+MpIuYjePhqausnRzsDOMPpsw=",
+        "owner": "WilsonLessley14",
+        "repo": "llamactl",
+        "rev": "77c9ec509ff8a6a395b408a9a022bd41b830959e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "WilsonLessley14",
+        "repo": "llamactl",
+        "type": "github"
+      }
+    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -392,6 +415,7 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
+        "llamactl": "llamactl",
         "llm-agents": "llm-agents",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
