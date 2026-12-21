@@ -141,15 +141,15 @@
           "flake-parts"
         ],
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-llm"
         ]
       },
       "locked": {
-        "lastModified": 1797873594,
-        "narHash": "sha256-sm4kGnEeG1xdqiAPyg+MpIuYjePhqausnRzsDOMPpsw=",
+        "lastModified": 1797878232,
+        "narHash": "sha256-+LNJhfSO7MuU/4/W/FRZKVrop961RcaTBpIhgTqRRbU=",
         "owner": "WilsonLessley14",
         "repo": "llamactl",
-        "rev": "77c9ec509ff8a6a395b408a9a022bd41b830959e",
+        "rev": "26821c27e3dfbcd15c31675d467dd0fa6f65fd57",
         "type": "github"
       },
       "original": {
@@ -273,6 +273,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixpkgs-llm": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -419,6 +435,7 @@
         "llm-agents": "llm-agents",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-llm": "nixpkgs-llm",
         "nvf": "nvf",
         "pi-orchestrator": "pi-orchestrator",
         "rlc": "rlc",

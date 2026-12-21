@@ -33,12 +33,51 @@ in {
       fi
       exec ${piBin} --tools ${orchestratorTools} "/implement $spec"
     '';
+    # `update-llm` — newest llama.cpp, llamactl and MLX, then restart and test.
+    # Only flake.lock changes, so rolling back is restoring that file.
+    updateLlm = pkgs.writeShellApplication {
+      name = "update-llm";
+      text = ''
+        cd "$HOME/myNixOs"
+        host=macbookProM1
+        if ! git diff --quiet HEAD -- flake.lock; then
+          echo "update-llm: flake.lock has uncommitted changes; commit or restore it first" >&2
+          exit 1
+        fi
+
+        nix flake update nixpkgs-llm llamactl
+        if git diff --quiet HEAD -- flake.lock; then
+          echo "llama.cpp and llamactl are already up to date"
+        else
+          if ! nix build --no-link ".#darwinConfigurations.$host.system"; then
+            git restore flake.lock
+            echo "update-llm: build failed; flake.lock restored, nothing changed" >&2
+            exit 1
+          fi
+          sudo darwin-rebuild switch --flake ".#$host"
+        fi
+
+        if [ -d "$HOME/.config/llamactl/mlx" ]; then
+          llamactl mlx-update
+        fi
+
+        if llamactl restart && llamactl check; then
+          echo "To keep it:   git commit -m 'chore(flake): update llm runtime' flake.lock"
+        else
+          echo "update-llm: the updated runtime failed its check" >&2
+          failed=1
+        fi
+        echo "To roll back: git restore flake.lock && sudo darwin-rebuild switch --flake .#$host"
+        echo "              (MLX: see 'Updating' in the llamactl README)"
+        exit "''${failed:-0}"
+      '';
+    };
   in {
     imports = [
       inputs.pi-orchestrator.modules.darwin.pi-orchestrator
       inputs.llamactl.modules.darwin.llamactl
     ];
 
-    environment.systemPackages = agentPackages pkgs ++ [ piImplement ];
+    environment.systemPackages = agentPackages pkgs ++ [ piImplement updateLlm ];
   };
 }

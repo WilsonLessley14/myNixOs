@@ -20,9 +20,11 @@
     pi-orchestrator.url = "git+ssh://git@github.com/WilsonLessley14/pi-orchestrator.git";
 
     # llamactl manages local models, llama-server flags and the server.
-    # After changes: push there, then `nix flake update llamactl` here.
+    # nixpkgs-llm only supplies llama.cpp and llamactl's own dependencies, so the
+    # runtime can move without the rest of the system. Update both: `update-llm`.
+    nixpkgs-llm.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     llamactl.url = "github:WilsonLessley14/llamactl";
-    llamactl.inputs.nixpkgs.follows = "nixpkgs";
+    llamactl.inputs.nixpkgs.follows = "nixpkgs-llm";
     llamactl.inputs.flake-parts.follows = "flake-parts";
 
     nvf.url = "github:notashelf/nvf";
