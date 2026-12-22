@@ -145,11 +145,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797878232,
-        "narHash": "sha256-+LNJhfSO7MuU/4/W/FRZKVrop961RcaTBpIhgTqRRbU=",
+        "lastModified": 1797968987,
+        "narHash": "sha256-pgjZEDDeFBlZstJRxnhDUoUWgRa/nwhv5nhEq7BVmmI=",
         "owner": "WilsonLessley14",
         "repo": "llamactl",
-        "rev": "26821c27e3dfbcd15c31675d467dd0fa6f65fd57",
+        "rev": "4160a20eff742aa36708455835cb0e48e46e837e",
         "type": "github"
       },
       "original": {
@@ -395,11 +395,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1784562541,
-        "narHash": "sha256-hPlLxBtoqUQoeREwNHLMETz8yA5834DzYNXb6wdaPn4=",
+        "lastModified": 1797968978,
+        "narHash": "sha256-6x3vtR3mjf8Y3UUZR9ZJwRMoHdvJLZwpt7ucjcf0qvk=",
         "ref": "refs/heads/main",
-        "rev": "57ddab9b5a39399fdd0af833508222baca7a0311",
-        "revCount": 39,
+        "rev": "804813dc903c6f7a3ecdefdbee01e28be785f144",
+        "revCount": 40,
         "type": "git",
         "url": "ssh://git@github.com/WilsonLessley14/pi-orchestrator.git"
       },

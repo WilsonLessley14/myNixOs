@@ -31,7 +31,28 @@ in {
         echo "pi-implement: no spec file at '$spec' (pass a path, or run from a dir with SPEC.md)" >&2
         exit 1
       fi
-      exec ${piBin} --tools ${orchestratorTools} "/implement $spec"
+      # Thinking per role. pi-implement.conf in the current directory holds lines
+      # like `builder = medium` (roles: orchestrator, builder, reviewer; # comments);
+      # PI_THINKING_<ROLE> in the environment overrides it. The orchestrator
+      # defaults to xhigh; the builder and reviewer default to the orchestrator.
+      conf=pi-implement.conf
+      if [ -f "$conf" ]; then
+        n=0
+        while IFS= read -r line || [ -n "$line" ]; do
+          n=$((n + 1))
+          line="''${line%%#*}"
+          [ -z "''${line//[[:space:]]/}" ] && continue
+          if [[ "$line" =~ ^[[:space:]]*(orchestrator|builder|reviewer)[[:space:]]*=[[:space:]]*([a-z]+)[[:space:]]*$ ]]; then
+            var="PI_THINKING_''${BASH_REMATCH[1]^^}"
+            [ -z "''${!var:-}" ] && export "$var=''${BASH_REMATCH[2]}"
+          else
+            echo "pi-implement: $conf:$n: expected 'orchestrator|builder|reviewer = <level>'" >&2
+            exit 1
+          fi
+        done < "$conf"
+      fi
+      exec ${piBin} --thinking "''${PI_THINKING_ORCHESTRATOR:-xhigh}" \
+        --tools ${orchestratorTools} "/implement $spec"
     '';
     # `update-llm` — newest llama.cpp, llamactl and MLX, then restart and test.
     # Only flake.lock changes, so rolling back is restoring that file.
