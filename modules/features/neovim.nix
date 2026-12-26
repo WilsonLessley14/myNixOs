@@ -26,6 +26,8 @@
 
             nix.enable = true;
             rust.enable = true;
+            python.enable = true;
+            clang.enable = true;
           };
 
           highlight = {

@@ -87,6 +87,11 @@
       btop
       git
       fastfetch
+      
+      # c c++ compiler
+      gcc
+      # stable python 3.12
+      python312
     ];
 
     hardware = {
