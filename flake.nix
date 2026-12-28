@@ -13,11 +13,11 @@
     # updates to this require the flow:
     # 
     # # in ~/myNixOs
-    # nix flake update ppi-orchestrator
+    # nix flake update pi-orchestrator
     # sudo darwin-rebuild switch --flake .#{host}
-    # # this symlinks the ppi-orchestrator tools to ~/.pi 
+    # # this symlinks the pi-orchestrator tools to ~/.pi
     # pi-orchestrator-setup
-    pi-orchestrator.url = "git+ssh://git@github.com/WilsonLessley14/pi-orchestrator.git";
+    pi-orchestrator.url = "github:WilsonLessley14/pi-orchestrator";
 
     # llamactl manages local models, llama-server flags and the server.
     # nixpkgs-llm only supplies llama.cpp and llamactl's own dependencies, so the

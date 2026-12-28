@@ -14,6 +14,7 @@
         self.nixosModules.personal-kanban
         self.nixosModules.obs
         self.nixosModules.documents
+        self.nixosModules.flameshot
         inputs.nvf.nixosModules.default # import module that provides nvf options
       ];
 
@@ -93,6 +94,11 @@
       # stable python 3.12
       python312
     ];
+
+    # Don't install packages' `doc` outputs into the system profile.
+    # Upstream CPython's doc build is currently broken (docutils 0.22.4 vs
+    # Sphinx), and that output isn't needed day-to-day. Man/info pages stay.
+    documentation.doc.enable = false;
 
     hardware = {
       enableAllFirmware = true;

@@ -50,6 +50,9 @@
           "Mod+B".spawn-sh = lib.getExe pkgs.brave;
           "Ctrl+Q".close-window = _: {};
 
+          "Print".spawn-sh = "flameshot gui";
+          "Mod+Shift+S".spawn-sh = "flameshot gui --clipboard --accept-on-select";
+
           "Ctrl+L".focus-column-right-or-first = _: {};
           "Ctrl+H".focus-column-left-or-last = _: {};
           "Ctrl+K".focus-workspace-up = _: {};

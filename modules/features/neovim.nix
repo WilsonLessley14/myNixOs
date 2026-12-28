@@ -4,6 +4,8 @@
       neovim
     ];
 
+    environment.variables.EDITOR = "nvim";
+
     programs.nvf = {
 
       enable = true;
