@@ -51,7 +51,7 @@
           "Ctrl+Q".close-window = _: {};
 
           "Print".spawn-sh = "flameshot gui";
-          "Mod+Shift+S".spawn-sh = "flameshot gui --clipboard --accept-on-select";
+          "Mod+Shift+S".spawn-sh = "flameshot gui";
 
           "Ctrl+L".focus-column-right-or-first = _: {};
           "Ctrl+H".focus-column-left-or-last = _: {};
